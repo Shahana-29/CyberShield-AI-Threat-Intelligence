@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield cybersecurity analysis dashboard">
+  <title>CyberShield | Threat Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">C</span><span>Cyber<span class="brand-accent">Shield</span><small>THREAT INTELLIGENCE</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="scanner"><span>⌕</span> Threat scanner</button>
+    <button class="nav-item" data-view="history"><span>◷</span> Scan history</button>
+    <button class="nav-item" data-view="assistant"><span>✳</span> AI assistant</button>
+    <div class="sidebar-bottom">
+      <div class="secure-card"><div class="secure-icon">⬡</div><b>Stay protected</b><p>Analyze suspicious content before interacting with it.</p></div>
+      <div class="user-row"><div class="avatar">CS</div><div><b>Local workspace</b><small>Personal dashboard</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="crumb-sep">/</span><b id="pageName">Threat scanner</b></div><div class="top-right"><span class="live-dot"></span> SYSTEM OPERATIONAL <span class="top-divider"></span><span id="todayLabel"></span></div></header>
+
+    <section class="view active" id="scannerView">
+      <div class="page-heading"><div><div class="eyebrow">SECURITY OPERATIONS CENTER</div><h1>Threat <span>scanner</span></h1><p>Inspect suspicious messages, emails and links with a single scan.</p></div><div class="heading-chip"><span>✦</span> CYBERSHIELD ENGINE</div></div>
+
+      <div class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>SCANNING ENGINE</span><span class="stat-icon cyan">⌁</span></div><strong>ACTIVE</strong><small><i class="tiny-dot"></i> Local analysis ready</small></article>
+        <article class="stat-card"><div class="stat-top"><span>ANALYSIS MODE</span><span class="stat-icon purple">◈</span></div><strong>HYBRID</strong><small>Heuristic + optional AI</small></article>
+        <article class="stat-card"><div class="stat-top"><span>YOUR SCANS</span><span class="stat-icon green">▤</span></div><strong id="scanCount">0</strong><small>Saved in local history</small></article>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="panel scanner-panel">
+          <div class="panel-heading"><div><span class="section-icon">⌕</span><div><h2>New security analysis</h2><p>Choose the content type and submit it for inspection.</p></div></div><span class="encrypted-label">● LOCAL SCAN</span></div>
+          <div class="type-tabs"><button class="type-tab active" data-type="message">▤ <span>Message</span></button><button class="type-tab" data-type="email">✉ <span>Email</span></button><button class="type-tab" data-type="url">↗ <span>URL</span></button></div>
+          <label class="field-label" for="contentInput">CONTENT TO ANALYZE</label>
+          <textarea id="contentInput" placeholder="Paste a suspicious message, email content or URL here..."></textarea>
+          <div class="input-footer"><span><span class="tiny-dot"></span> Your input is processed by this local application</span><span id="charCount">0 / 12,000</span></div>
+          <div class="action-row"><button class="primary-btn" id="scanButton"><span>⌕</span> Analyze threat <b>→</b></button><button class="ghost-btn" id="clearButton">Clear input</button></div>
+          <div class="result-panel hidden" id="resultPanel" aria-live="polite"></div>
+        </section>
+        <aside class="panel tips-panel"><div class="panel-heading"><div><span class="section-icon purple-bg">✧</span><div><h2>Security checklist</h2><p>Quick checks before you trust a message.</p></div></div></div>
+          <div class="tip"><span class="tip-number">01</span><div><b>Check the sender</b><p>Verify the full email address or phone number independently.</p></div></div>
+          <div class="tip"><span class="tip-number">02</span><div><b>Watch for urgency</b><p>Scams often pressure you to act immediately.</p></div></div>
+          <div class="tip"><span class="tip-number">03</span><div><b>Protect credentials</b><p>Never share passwords, PINs or one-time codes.</p></div></div>
+          <div class="tip"><span class="tip-number">04</span><div><b>Verify links</b><p>Visit official sites directly instead of following unexpected links.</p></div></div>
+          <div class="notice-box"><span>ⓘ</span><p>Automated analysis can make mistakes. A low-risk result does not guarantee that content is safe.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="historyView">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY LOG</div><h1>Scan <span>history</span></h1><p>Review recent analyses saved on this device.</p></div><button class="ghost-btn" id="refreshHistory">↻ Refresh</button></div>
+      <section class="panel history-panel"><div class="panel-heading"><div><span class="section-icon">◷</span><div><h2>Recent scans</h2><p>Latest 50 scan records.</p></div></div></div><div id="historyList" class="history-list"><div class="empty-state">No scans yet. Run your first analysis to see it here.</div></div></section>
+    </section>
+
+    <section class="view" id="assistantView">
+      <div class="page-heading"><div><div class="eyebrow">CYBERSECURITY KNOWLEDGE</div><h1>AI <span>assistant</span></h1><p>Ask questions about phishing, suspicious messages and safer browsing.</p></div><div class="heading-chip">OPTIONAL DIFY CONNECTION</div></div>
+      <section class="panel assistant-panel"><div class="assistant-intro"><div class="assistant-avatar">✳</div><div><h2>CyberShield assistant</h2><p>Ask a cybersecurity question. Configure Dify in your local .env file to enable generated responses.</p></div></div><div class="assistant-answer" id="assistantAnswer">Hello. Ask me how to recognize phishing, protect an account, or respond to a suspicious message.</div><div class="assistant-compose"><textarea id="questionInput" rows="2" placeholder="Ask a cybersecurity question..."></textarea><button class="primary-btn" id="askButton">Send →</button></div></section>
+    </section>
+
+    <footer class="footer"><span>CYBERSHIELD © 2026</span><span>BUILT FOR SAFER DIGITAL EXPERIENCES <i class="tiny-dot"></i></span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
